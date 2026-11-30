@@ -844,6 +844,9 @@ export default function StudentPage({ id }: { id: string }) {
                                 <TableHead>Quiz</TableHead>
                                 <TableHead>Section</TableHead>
                                 <TableHead>Lesson</TableHead>
+                                {section === "assigned" && (
+                                  <TableHead>Assigned by</TableHead>
+                                )}
                                 <TableHead>Status</TableHead>
                               </TableRow>
                             </TableHeader>
@@ -861,6 +864,29 @@ export default function StudentPage({ id }: { id: string }) {
                                   <TableCell className="text-sm text-gray-500">
                                     {item.lessonTitle}
                                   </TableCell>
+                                  {section === "assigned" && (
+                                    <TableCell>
+                                      {typeof item.isAutoAssigned ===
+                                      "boolean" ? (
+                                        <Badge
+                                          className={cn(
+                                            "text-xs font-medium",
+                                            item.isAutoAssigned
+                                              ? "bg-purple-100 text-purple-700"
+                                              : "bg-sky-100 text-sky-700",
+                                          )}
+                                        >
+                                          {item.isAutoAssigned
+                                            ? "Auto"
+                                            : "Tutor"}
+                                        </Badge>
+                                      ) : (
+                                        <span className="text-muted-foreground/60">
+                                          —
+                                        </span>
+                                      )}
+                                    </TableCell>
+                                  )}
                                   <TableCell>
                                     <LearningPathStatusBadge
                                       status={item.status}

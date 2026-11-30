@@ -1,6 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
 import { axiosInstance } from "../../services/axiosInstance";
-import { toast } from "react-toastify";
 import { AxiosError } from "axios";
 
 import {
@@ -24,8 +23,7 @@ export const usePostLogin = () => {
       return data;
     },
     onError: (error: AxiosError) => {
-      // @ts-expect-error -- existing ignore
-      toast.error(error.response?.data?.message || "An error occurred");
+      handleErrorMessage(error);
     },
   });
 };

@@ -8,11 +8,21 @@ function messageFromAxiosData(data: unknown): string | undefined {
   return undefined;
 }
 
+const CONNECTIVITY_MESSAGE =
+  "We couldn't reach the server. Please check your connection and try again.";
+
 export function getErrorMessage(
   error: unknown,
   fallback = "An unexpected error occurred",
 ): string {
   if (error instanceof AxiosError) {
+    const status = error.response?.status;
+    // No response (network error) or a gateway failure from our proxy
+    // (e.g. "Upstream API is unreachable"). Infrastructure wording —
+    // never show it to users.
+    if (!error.response || status === 502 || status === 503 || status === 504) {
+      return CONNECTIVITY_MESSAGE;
+    }
     return messageFromAxiosData(error.response?.data) || error.message || fallback;
   }
   if (error instanceof Error && error.message) return error.message;

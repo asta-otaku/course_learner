@@ -1358,21 +1358,19 @@ export interface SchemeOfWork {
   status: string | null;
 }
 
+export interface LearningPathSummaryItem {
+  quizId: string;
+  quizTitle: string;
+  sectionTitle: string;
+  lessonTitle: string;
+  status: string | null;
+  /** Optional while older API deployments don't return it. */
+  isAutoAssigned?: boolean;
+}
+
 export interface LearningPathSummary {
-  assigned: {
-    quizId: string;
-    quizTitle: string;
-    sectionTitle: string;
-    lessonTitle: string;
-    status: string | null;
-  }[];
-  upNext: {
-    quizId: string;
-    quizTitle: string;
-    sectionTitle: string;
-    lessonTitle: string;
-    status: string | null;
-  }[];
+  assigned: LearningPathSummaryItem[];
+  upNext: LearningPathSummaryItem[];
 }
 
 export interface LearningHistory {

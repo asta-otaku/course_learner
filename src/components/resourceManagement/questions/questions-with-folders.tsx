@@ -75,7 +75,7 @@ export function QuestionsWithFolders({
     Array<{ id: string; name: string }>
   >([]);
   const [questionCounts, setQuestionCounts] = useState<Record<string, number>>(
-    {}
+    {},
   );
   const [totalQuestions, setTotalQuestions] = useState<number>(0);
   const [subfolders, setSubfolders] = useState<QuestionFolder[]>([]);
@@ -130,7 +130,7 @@ export function QuestionsWithFolders({
 
       const total = folders.reduce(
         (sum, folder) => sum + (folder.questionsCount || 0),
-        0
+        0,
       );
       setTotalQuestions(total);
     } catch (error) {
@@ -151,7 +151,7 @@ export function QuestionsWithFolders({
           name: currentFolder.name,
         });
         currentFolder = folders.find(
-          (f) => f.id === currentFolder.parentFolderId
+          (f) => f.id === currentFolder.parentFolderId,
         );
       }
 
@@ -187,7 +187,7 @@ export function QuestionsWithFolders({
       // For now, we'll use the folders data to get subfolders
       // This is a simplified approach - you might want to create a separate query for this
       const subfoldersResult = folders.filter(
-        (f) => f.parentFolderId === folderId
+        (f) => f.parentFolderId === folderId,
       );
       setSubfolders(subfoldersResult);
 
@@ -209,7 +209,7 @@ export function QuestionsWithFolders({
 
   const getSelectedQuestionIds = () => {
     return Object.keys(selectedQuestionIds).filter(
-      (id) => selectedQuestionIds[id]
+      (id) => selectedQuestionIds[id],
     );
   };
 
@@ -278,8 +278,6 @@ export function QuestionsWithFolders({
 
   const handleFolderDelete = async (folderId: string) => {
     try {
-      toast.info("Folder deletion is handled by the FolderTree component.");
-
       // Refresh the folders to reflect any changes
       await refetchFolders();
       await loadQuestionCounts();
@@ -290,7 +288,7 @@ export function QuestionsWithFolders({
       } else {
         // Refresh subfolders list
         const folderResult = folders.find(
-          (f) => f.parentFolderId === selectedFolderId
+          (f) => f.parentFolderId === selectedFolderId,
         );
         if (folderResult) {
           setSubfolders([folderResult]);
@@ -303,7 +301,7 @@ export function QuestionsWithFolders({
 
   const handleFolderMove = async (
     _folderId: string,
-    _newParentId: string | null
+    _newParentId: string | null,
   ) => {
     try {
       toast.info("Folder moving is handled by the FolderTree component.");
@@ -314,7 +312,7 @@ export function QuestionsWithFolders({
 
       // Also refresh subfolders if we're viewing the current folder
       const folderResult = folders.find(
-        (f) => f.parentFolderId === selectedFolderId
+        (f) => f.parentFolderId === selectedFolderId,
       );
       if (folderResult) {
         setSubfolders([folderResult]);
