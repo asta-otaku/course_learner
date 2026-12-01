@@ -48,7 +48,7 @@ const GUIDED_STEPS: Step[] = [
     body: "Stuck on a question? Your child can message their buddy directly for help.",
   },
   {
-    title: "Optional 1-To-1 Video Support",
+    title: "1-To-1 Video Support",
     body: "Book a video session whenever your child needs an extra explanation or support.",
   },
 ];
@@ -64,7 +64,7 @@ function GuidedLearning() {
 
   const preloadImageSrcs = React.useMemo(() => {
     const candidateStepIndices = [openAccordion - 1, openAccordion + 1].filter(
-      (i) => i >= 0 && i < GUIDED_STEPS.length
+      (i) => i >= 0 && i < GUIDED_STEPS.length,
     );
     const imgIndices = candidateStepIndices
       .map((i) => i + 1) // step -> image index
@@ -86,7 +86,7 @@ function GuidedLearning() {
       <div
         className={cn(
           "min-w-0 flex items-center justify-center w-full order-2 xl:order-1",
-          openAccordion !== WEEKLY_WORK_ACCORDION_INDEX && "xl:-ml-6"
+          openAccordion !== WEEKLY_WORK_ACCORDION_INDEX && "xl:-ml-6",
         )}
       >
         {/* Preload adjacent step artwork for faster accordion switching */}
@@ -95,7 +95,14 @@ function GuidedLearning() {
           className="absolute w-px h-px overflow-hidden opacity-0 pointer-events-none"
         >
           {preloadImageSrcs.map((src) => (
-            <Image key={src} src={src} alt="" width={1} height={1} sizes="1px" />
+            <Image
+              key={src}
+              src={src}
+              alt=""
+              width={1}
+              height={1}
+              sizes="1px"
+            />
           ))}
         </div>
         <LearningPreviewMedia
@@ -128,8 +135,9 @@ function GuidedLearning() {
 
           <p className="text-sm text-textSubtitle leading-relaxed font-geist mb-5 text-left">
             A dedicated buddy who{" "}
-            <span className="font-semibold">assesses gaps, sets weekly</span> work, and
-            provides <span className="font-semibold">1-to-1 help</span> whenever your
+            <span className="font-semibold">assesses gaps, sets weekly</span>{" "}
+            work, and provides{" "}
+            <span className="font-semibold">1-to-1 help</span> whenever your
             child gets stuck. You hand it over. We handle it.
           </p>
 
@@ -156,7 +164,7 @@ function GuidedLearning() {
                   <span
                     className={cn(
                       "text-sm font-semibold leading-snug transition-colors font-geist",
-                      isOpen ? "text-[#286CFF]" : "text-gray-900"
+                      isOpen ? "text-[#286CFF]" : "text-gray-900",
                     )}
                   >
                     {step.title}
@@ -165,7 +173,9 @@ function GuidedLearning() {
 
                 {isOpen && (
                   <div className="pb-4 -mt-1 animate-in fade-in slide-in-from-top-1 duration-200">
-                    <p className="text-sm text-textSubtitle leading-relaxed">{step.body}</p>
+                    <p className="text-sm text-textSubtitle leading-relaxed">
+                      {step.body}
+                    </p>
                   </div>
                 )}
               </div>
