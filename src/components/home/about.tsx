@@ -15,7 +15,7 @@ const sections = [
   {
     icon: Lightbulb,
     label: "The Vision",
-    body: "Following a career in Finance, Ire returned to his roots in education with a clear mission: making high-quality maths support affordable and accessible. To achieve this, he taught himself to code specifically to bridge the gap between mathematical precision and modern technology. Today, alongside driving the technical direction of Leap Learners, he works as a Software Engineer at NatWest, ensuring that the 'why' behind the maths is always front and centre for every child preparing for school, SATs, or the 11+.",
+    body: "Following a career in Finance, Ire returned to his roots in education with a clear mission: making high-quality maths support affordable and accessible. To achieve this, he taught himself to code specifically to bridge the gap between mathematical precision and modern technology.",
   },
   {
     icon: Music,
